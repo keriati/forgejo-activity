@@ -1,0 +1,47 @@
+# Settings, kept on the server because this repository is public:
+#   SCAN_REPOS     variable  repositories, such as "me/* team/app !me/secret"
+#   AUTHOR_EMAILS  variable  addresses of the commits that count
+#   COMMIT_NAME    variable  author of the empty commits
+#   COMMIT_EMAIL   variable  their address, which must belong to the GitHub account
+#   TIMEZONE       variable  such as "Europe/Berlin"
+#   LEAK_ALLOW     variable  names the privacy check ignores, for ordinary words
+#   SCAN_TOKEN     secret    token that can read repositories
+name: Sync
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only show what would change
+        type: boolean
+        default: true
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync activity
+    runs-on: light
+    timeout-minutes: 15
+    env:
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: http.extraHeader
+      GIT_CONFIG_VALUE_0: "Authorization: token ${{ github.token }}"
+    steps:
+      - name: Check out with full history
+        run: git clone --quiet --branch main "${{ github.server_url }}/${{ github.repository }}.git" .
+      - name: Sync
+        env:
+          PYTHONPATH: src
+          FORGEJO_URL: ${{ github.server_url }}
+          SCAN_TOKEN: ${{ secrets.SCAN_TOKEN }}
+          SCAN_REPOS: ${{ vars.SCAN_REPOS }}
+          AUTHOR_EMAILS: ${{ vars.AUTHOR_EMAILS }}
+          COMMIT_NAME: ${{ vars.COMMIT_NAME }}
+          COMMIT_EMAIL: ${{ vars.COMMIT_EMAIL }}
+          TIMEZONE: ${{ vars.TIMEZONE }}
+          LEAK_ALLOW: ${{ vars.LEAK_ALLOW }}
+          MODE: ${{ inputs.dry_run && '--preview=/tmp/preview' || '--push' }}
+        run: python3 -m forgejo_activity "$MODE"

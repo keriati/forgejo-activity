@@ -1,0 +1,48 @@
+[project]
+name = "forgejo-activity"
+version = "0.1.0"
+description = "Home lab and side project activity from my private Forgejo"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["mypy>=1.13", "pytest>=8", "pytest-cov>=6", "ruff>=0.8", "yamllint>=1.35"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "S", "BLE", "C4", "D", "PT", "PTH", "RUF", "PL", "N", "PIE", "RET", "TRY"]
+# The class docstring covers __init__ (D107). Running git and an API client is the
+# point of this tool (S603, S607).
+ignore = ["D107", "PLR2004", "TRY003", "PLR0913", "S603", "S607"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D", "S101", "S105", "S106"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+
+[tool.coverage.run]
+branch = true
+source = ["forgejo_activity"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+skip_covered = true
+exclude_also = ["class .*\\(Protocol\\):"]

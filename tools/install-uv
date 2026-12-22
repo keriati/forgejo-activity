@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Download the pinned uv into .tools/bin (git-ignored), verifying its checksum.
+set -euo pipefail
+
+UV_VERSION=0.13.6
+declare -A UV_SHA256=(
+  [aarch64]=229e194255c7958d86d56e8790d969a6f74736592133f0dfd0076f754c642c1d
+  [x86_64]=f29c3e94ffabd7e6f3ba521dba169a9b7ec12100bf3257087f0f24f6123f3645
+)
+
+arch=$(uname -m)
+[[ -n ${UV_SHA256[$arch]:-} ]] || { echo "unsupported architecture: $arch" >&2; exit 1; }
+bin="$(cd "$(dirname "$0")/.." && pwd)/.tools/bin"
+[[ -x $bin/uv ]] && "$bin/uv" --version | grep -q " $UV_VERSION" && exit 0
+mkdir -p "$bin"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+name="uv-$arch-unknown-linux-gnu"
+curl -fsSL --retry 3 -o "$tmp/uv.tar.gz" "https://github.com/astral-sh/uv/releases/download/$UV_VERSION/$name.tar.gz"
+echo "${UV_SHA256[$arch]}  $tmp/uv.tar.gz" | sha256sum -c --quiet -
+tar -xzf "$tmp/uv.tar.gz" -C "$tmp"
+install -m 755 "$tmp/$name/uv" "$bin/uv"

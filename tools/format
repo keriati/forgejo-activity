@@ -1,0 +1,6 @@
+#!/bin/sh
+# Format the code and fix what the linter can fix.
+set -eu
+cd "$(dirname "$0")/.."
+uv run --locked ruff check --fix .
+uv run --locked ruff format .

@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Format, lint, types, tests (coverage >= 90%)
+    runs-on: light
+    timeout-minutes: 15
+    steps:
+      # Plain Git, because the address of a checkout action would name the server.
+      - name: Check out
+        env:
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: http.extraHeader
+          GIT_CONFIG_VALUE_0: "Authorization: token ${{ github.token }}"
+          SOURCE: ${{ github.server_url }}/${{ github.repository }}.git
+          REF: ${{ github.ref }}
+        run: |
+          git init --quiet .
+          git fetch --quiet --depth 1 "$SOURCE" "$REF"
+          git checkout --quiet FETCH_HEAD
+      - name: Install pinned uv
+        run: tools/install-uv && echo "$PWD/.tools/bin" >> "$GITHUB_PATH"
+      - name: Quality gate
+        run: tools/check

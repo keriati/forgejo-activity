@@ -1,0 +1,9 @@
+#!/bin/sh
+# The quality gate, run the same way locally and in CI.
+set -eu
+cd "$(dirname "$0")/.."
+uv run --locked ruff format --check .
+uv run --locked ruff check .
+uv run --locked mypy
+uv run --locked yamllint --strict .
+uv run --locked pytest --cov --cov-report=term-missing
