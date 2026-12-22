@@ -9,6 +9,9 @@
 name: Sync
 
 on:
+  schedule:
+    - cron: "30 3 * * *"
+      timezone: Europe/Vienna
   workflow_dispatch:
     inputs:
       dry_run:
