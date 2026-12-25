@@ -75,15 +75,16 @@
       "2026-12-20": 18,
       "2026-12-21": 73,
       "2026-12-22": 40,
-      "2026-12-23": 36
+      "2026-12-23": 38,
+      "2026-12-24": 24
     },
     "languages": {
-      "Rust": 569,
-      "Python": 318,
-      "Shell": 102,
+      "Rust": 576,
+      "Python": 333,
+      "Shell": 104,
       "TypeScript": 98,
       "Astro": 92,
-      "JavaScript": 46,
+      "JavaScript": 47,
       "CSS": 42,
       "HTML": 16,
       "PowerShell": 13,
@@ -93,12 +94,12 @@
       "Go": 2,
       "Assembly": 1
     },
-    "features": 464,
-    "fixes": 275,
-    "docs": 435,
-    "shrinking": 133,
+    "features": 466,
+    "fixes": 285,
+    "docs": 436,
+    "shrinking": 135,
     "reverts": 1,
-    "streak": 71
+    "streak": 72
   },
   "ci": {
     "months": {
@@ -115,13 +116,13 @@
         "cancelled": 6.47
       },
       "2026-12": {
-        "runs": 1060,
-        "success": 47.91,
-        "failure": 5.38,
-        "cancelled": 2.66
+        "runs": 1123,
+        "success": 50.27,
+        "failure": 5.63,
+        "cancelled": 3.62
       }
     },
-    "jobs": 14292,
+    "jobs": 14588,
     "green": 98,
     "red": 5
   }
