@@ -6,14 +6,14 @@ The code lives on my own private Forgejo server. What you see here is only the
 activity: one empty commit for every real one.
 
 <!-- stats:start -->
-So far: **1,685 commits on 80 days**, 76 of them in a row. Mostly Rust, Python and Shell.
+So far: **1,764 commits on 81 days**, 77 of them in a row. Mostly Rust, Python and TypeScript.
 
-- 🔥 34 of 150 CI hours ended in nothing. That's 23%.
+- 🔥 35 of 159 CI hours ended in nothing. That's 22%.
 - 🟢 Longest row of green CI runs: 98. Longest row of red ones: 5.
-- 🐛 1.7 new features for every bug fix.
-- 📚 463 commits just for documentation. Nobody asked for it.
-- 🧹 138 commits deleted more than they added. The best kind.
+- 🐛 1.8 new features for every bug fix.
+- 📚 475 commits just for documentation. Nobody asked for it.
+- 🧹 143 commits deleted more than they added. The best kind.
 - ↩️ 1 revert. Careful or stubborn, you decide.
 
-_Last synced: 29 December 2026_
+_Last synced: 30 December 2026_
 <!-- stats:end -->
